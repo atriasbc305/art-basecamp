@@ -20,7 +20,6 @@
     <a href="ar.html" class="scan">📷 Scan art</a>
   </nav>
 </div></header>
-<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
 <main id="app"></main>
 <a class="btn pink fab" href="ar.html">📷 Scan art</a>
 <footer><div class="wrap"><img src="assets/img/logo-white.png" alt="BaseCamp305"><span id="foot"></span></div></footer>
@@ -32,8 +31,6 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const initials = n => n.split(" ").map(w => w[0]).join("").slice(0,2);
 const artistColor = a => { const w = worksBy(a.id)[0]; return w ? room(w.room).color : "#1D3E70"; };
 
-const tickText = ROOMS.map(r => `MIA → ${r.code}  ${r.region.toUpperCase()}${r.region !== r.country ? ", " + r.country.toUpperCase() : ""} · GATE ${r.booth} · ON TIME · ${inRoom(r.id).length} WORKS`).join("   ✈   ") + "   ✈   ";
-$("#tick").textContent = tickText.repeat(6);
 $("#foot").textContent = `${EVENT.name} · ${EVENT.place} · ${EVENT.dates}`;
 
 function work(p){
