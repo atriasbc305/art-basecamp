@@ -2,7 +2,7 @@
    BASEL AROUND THE WORLD — all the content lives here.
    Edit this file and every page (browse + AR) updates.
 
-   SAMPLE CONTENT: names, titles, countries and blurbs below are placeholders.
+   SAMPLE CONTENT: names, titles and blurbs below are placeholders.
 
    PIECES ORDER MATTERS FOR AR: the Nth piece below must be the Nth photo
    on compile.html (targets.mind is built in this order).
@@ -18,17 +18,17 @@ window.EVENT = {
   edition: "Around the World",
   dates: "December 2026",
   place: "BaseCamp305 · Miami Beach",
-  intro: "Three classrooms, one world tour. Our artists, grades 3 to 6, take you everywhere from street markets to harbours. Pick a gate, point your camera at any piece, and watch it flip to tell you where it's from and the story behind it."
+  intro: "Three classrooms, three Basel cities. Art Basel travels to Hong Kong, Basel and Paris, and this year so do our artists, grades 3 to 6. Pick a gate, point your camera at any piece, and watch it flip to tell you the story behind it."
 };
 
-/* Each classroom is a departure "gate" */
+/* Each classroom is a departure "gate" to one of the Basel cities */
 window.ROOMS = [
-  { id:"gate-a", booth:"A", name:"Gate A", region:"Asia & the Pacific", color:"#E87A9E", animal:"jellyfish", where:"Classroom 1",
-    blurb:"Lanterns, harbours and night markets, from Hong Kong to Tokyo." },
-  { id:"gate-b", booth:"B", name:"Gate B", region:"Europe & Africa",    color:"#0490C2", animal:"seahorse",  where:"Classroom 2",
-    blurb:"Mosaics, markets and coastlines from Lisbon to Marrakech." },
-  { id:"gate-c", booth:"C", name:"Gate C", region:"The Americas",       color:"#2FB3AE", animal:"flamingo",  where:"Classroom 3",
-    blurb:"Carnival colors, rainforests and our own Miami Beach." }
+  { id:"gate-a", booth:"A", name:"Gate A", region:"Hong Kong", country:"Hong Kong",   code:"HKG", color:"#E87A9E", animal:"jellyfish", where:"Classroom 1",
+    blurb:"Neon signs, night markets, the harbour and the Peak tram." },
+  { id:"gate-b", booth:"B", name:"Gate B", region:"Basel",     country:"Switzerland", code:"BSL", color:"#0490C2", animal:"seahorse",  where:"Classroom 2",
+    blurb:"Where it all started: the Rhine, red rooftops, mountains and old town streets." },
+  { id:"gate-c", booth:"C", name:"Gate C", region:"Paris",     country:"France",      code:"CDG", color:"#2FB3AE", animal:"flamingo",  where:"Classroom 3",
+    blurb:"Cafés, bridges over the Seine, museums and the Eiffel Tower." }
 ];
 
 window.ARTISTS = [
@@ -53,46 +53,48 @@ window.ARTISTS = [
 ];
 
 window.PIECES = [
-  // Gate A · Asia & the Pacific
-  { id:"p01", room:"gate-a", artist:"pia-f", country:"Hong Kong",   title:"Harbour at Night",     medium:"Pixel animation",  photo:null, aspect:null,
+  // Gate A · Hong Kong
+  { id:"p01", room:"gate-a", artist:"pia-f",      title:"Harbour at Night",      medium:"Pixel animation",  photo:null, aspect:null,
     blurb:"Victoria Harbour at night. I animated the boats and the lights on the water.", quote:"Every boat is 16 frames." },
-  { id:"p02", room:"gate-a", artist:"kai-e",    country:"Hong Kong",   title:"Temple Street",        medium:"Ink on paper",     photo:null, aspect:null,
+  { id:"p02", room:"gate-a", artist:"kai-e",      title:"Temple Street",         medium:"Ink on paper",     photo:null, aspect:null,
     blurb:"The night market, with all the stalls and lanterns I could fit.", quote:"The lanterns took forever." },
-  { id:"p03", room:"gate-a", artist:"river-a",    country:"Australia",   title:"Reef Friends",         medium:"Pixel art",        photo:null, aspect:null,
-    blurb:"The Great Barrier Reef and the fish that live there.", quote:"I hid a turtle. Find it!" },
-  { id:"p04", room:"gate-a", artist:"leo-k",       country:"Japan",       title:"Tiny Ramen Shop",      medium:"Clay",             photo:null, aspect:null,
-    blurb:"A ramen shop small enough to fit in your hand. Every noodle is clay.", quote:"Please don't eat it." },
-  { id:"p05", room:"gate-a", artist:"maya-j",      country:"India",       title:"Festival of Lights",   medium:"Crayon & pastel",  photo:null, aspect:null,
-    blurb:"Diwali, with lamps glowing everywhere.", quote:"I used every yellow crayon in the box." },
-  { id:"p06", room:"gate-a", artist:"quinn-i",     country:"South Korea", title:"Seoul in Code",        medium:"Generative art",   photo:null, aspect:null,
-    blurb:"I wrote a program that draws a city skyline. This is version 12.", quote:"The computer drew it, I told it how." },
-  // Gate B · Europe & Africa
-  { id:"p07", room:"gate-b", artist:"ines-d",      country:"Portugal",    title:"Lisbon Tiles",         medium:"Acrylic",          photo:null, aspect:null,
-    blurb:"Blue and white tiles like the ones on buildings in Lisbon.", quote:"No two tiles are the same." },
-  { id:"p08", room:"gate-b", artist:"tess-h",    country:"France",      title:"Paper Paris",          medium:"Collage",          photo:null, aspect:null,
-    blurb:"The Eiffel Tower made from old magazines.", quote:"There's a dog on the tower. Look." },
-  { id:"p09", room:"gate-b", artist:"zoe-r",       country:"Morocco",     title:"Market Rug",           medium:"Textile",          photo:null, aspect:null,
-    blurb:"A woven rug inspired by the markets in Marrakech.", quote:"I learned to weave for this." },
-  { id:"p10", room:"gate-b", artist:"lucas-q",     country:"Italy",       title:"Patterns of Rome",     medium:"Photography",      photo:null, aspect:null,
-    blurb:"Close-up photos of patterns that look like old Roman mosaics.", quote:"Patterns are everywhere." },
-  { id:"p11", room:"gate-b", artist:"juno-c",      country:"Greece",      title:"Blue Domes",           medium:"Watercolor",       photo:null, aspect:null,
-    blurb:"White houses and blue roofs by the sea.", quote:"I mixed nine blues." },
-  { id:"p12", room:"gate-b", artist:"noah-o",      country:"Kenya",       title:"Bottle Cap Safari",    medium:"Found objects",    photo:null, aspect:null,
-    blurb:"A giraffe and an elephant made from bottle caps my family saved.", quote:"140 bottle caps!" },
-  // Gate C · The Americas
-  { id:"p13", room:"gate-c", artist:"ava-n",       country:"USA",         title:"Collins Ave at 6pm",   medium:"Marker",           photo:null, aspect:null,
-    blurb:"The view from our car on the way home. The sky was orange and pink at the same time.", quote:"Miami sunsets look fake but they're real." },
-  { id:"p14", room:"gate-c", artist:"milo-b",     country:"Brazil",      title:"Carnival",             medium:"Marker & collage", photo:null, aspect:null,
-    blurb:"A parade with feathers, drums and dancers.", quote:"It's loud if you listen." },
-  { id:"p15", room:"gate-c", artist:"sofia-l",     country:"Mexico",      title:"Papel Picado",         medium:"Painting",         photo:null, aspect:null,
-    blurb:"Colorful cut-paper flags strung over a street party.", quote:"My abuela helped me pick the colors." },
-  { id:"p16", room:"gate-c", artist:"omar-g",    country:"Peru",        title:"Mountain City",        medium:"Cardboard",        photo:null, aspect:null,
-    blurb:"A cardboard Machu Picchu, built one block at a time.", quote:"It fell twice before this one." },
-  { id:"p17", room:"gate-c", artist:"isabella-p",  country:"Costa Rica",  title:"Rainforest Hide & Seek", medium:"Pencil",        photo:null, aspect:null,
-    blurb:"A rainforest full of animals hiding in the leaves.", quote:"There are 9 animals. Can you find them all?" },
-  { id:"p18", room:"gate-c", artist:"ethan-m",     country:"Canada",      title:"Northern Lights",      medium:"Digital",          photo:null, aspect:null,
-    blurb:"The aurora over a frozen lake.", quote:"I've never seen it in real life. Yet." }
+  { id:"p03", room:"gate-a", artist:"river-a",    title:"Peak Tram",             medium:"Pixel art",        photo:null, aspect:null,
+    blurb:"The tram going up the mountain, with the whole city underneath.", quote:"It goes up really steep." },
+  { id:"p04", room:"gate-a", artist:"leo-k",      title:"Tiny Dim Sum",          medium:"Clay",             photo:null, aspect:null,
+    blurb:"A dim sum basket small enough to fit in your hand. Every dumpling is clay.", quote:"Please don't eat it." },
+  { id:"p05", room:"gate-a", artist:"maya-j",     title:"Neon Nights",           medium:"Crayon & pastel",  photo:null, aspect:null,
+    blurb:"All the glowing signs on a Hong Kong street.", quote:"I used every bright crayon in the box." },
+  { id:"p06", room:"gate-a", artist:"quinn-i",    title:"Skyline in Code",       medium:"Generative art",   photo:null, aspect:null,
+    blurb:"I wrote a program that draws the skyline. This is version 12.", quote:"The computer drew it, I told it how." },
+  // Gate B · Basel, Switzerland
+  { id:"p07", room:"gate-b", artist:"ines-d",     title:"Red Rooftops",          medium:"Acrylic",          photo:null, aspect:null,
+    blurb:"The old town from above, with all the red roofs.", quote:"I counted 40 roofs." },
+  { id:"p08", room:"gate-b", artist:"tess-h",     title:"Swimming the Rhine",    medium:"Collage",          photo:null, aspect:null,
+    blurb:"In summer people float down the river in Basel. I made it out of magazines.", quote:"Everyone has a fish-shaped bag." },
+  { id:"p09", room:"gate-b", artist:"zoe-r",      title:"Alpine Quilt",          medium:"Textile",          photo:null, aspect:null,
+    blurb:"Mountains, cows and flowers, stitched into a quilt.", quote:"I learned to sew for this." },
+  { id:"p10", room:"gate-b", artist:"lucas-q",    title:"Clock Patterns",        medium:"Photography",      photo:null, aspect:null,
+    blurb:"Close-up photos of clock gears and patterns.", quote:"Patterns are everywhere." },
+  { id:"p11", room:"gate-b", artist:"juno-c",     title:"Mountain Lake",         medium:"Watercolor",       photo:null, aspect:null,
+    blurb:"A lake so still it reflects the mountains.", quote:"I mixed nine blues." },
+  { id:"p12", room:"gate-b", artist:"noah-o",     title:"Bottle Cap Cow",        medium:"Found objects",    photo:null, aspect:null,
+    blurb:"A Swiss cow made from bottle caps my family saved.", quote:"140 bottle caps!" },
+  // Gate C · Paris
+  { id:"p13", room:"gate-c", artist:"ava-n",      title:"Eiffel at Sunset",      medium:"Marker",           photo:null, aspect:null,
+    blurb:"The Eiffel Tower with a pink and orange sky, kind of like a Miami sunset.", quote:"Paris sunsets look like ours." },
+  { id:"p14", room:"gate-c", artist:"milo-b",     title:"Café Corner",           medium:"Marker & collage", photo:null, aspect:null,
+    blurb:"A little café with striped awnings and croissants.", quote:"I want to eat everything in it." },
+  { id:"p15", room:"gate-c", artist:"sofia-l",    title:"Water Lilies Remix",    medium:"Painting",         photo:null, aspect:null,
+    blurb:"Inspired by the famous lily pond paintings, but in my favorite colors.", quote:"I added a frog." },
+  { id:"p16", room:"gate-c", artist:"omar-g",     title:"Glass Pyramid",         medium:"Cardboard",        photo:null, aspect:null,
+    blurb:"The pyramid outside the Louvre, built from cardboard and clear plastic.", quote:"It fell twice before this one." },
+  { id:"p17", room:"gate-c", artist:"isabella-p", title:"Bridges of the Seine",  medium:"Pencil",           photo:null, aspect:null,
+    blurb:"All the bridges along the river, with tiny people walking across.", quote:"There are 9 dogs. Find them all." },
+  { id:"p18", room:"gate-c", artist:"ethan-m",    title:"Metro Map",             medium:"Digital",          photo:null, aspect:null,
+    blurb:"The Paris metro turned into a colorful map game.", quote:"I made up my own stations." }
 ];
+// every piece takes its city from its gate
+PIECES.forEach(p => { const r = ROOMS.find(x => x.id === p.room); p.country = r.region; });
 
 /* ---------- shared helpers ---------- */
 window.ABC = (() => {

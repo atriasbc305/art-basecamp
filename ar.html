@@ -134,7 +134,7 @@ function backCanvas(p, i){
   x.strokeStyle = "#fff"; x.lineWidth = 7; x.beginPath(); x.arc(0, 0, 110, 0, Math.PI * 2); x.stroke();
   x.lineWidth = 3; x.beginPath(); x.arc(0, 0, 94, 0, Math.PI * 2); x.stroke();
   x.textAlign = "center"; x.textBaseline = "middle";
-  x.font = "700 20px Phoenix, sans-serif"; x.fillText("BASEL · GATE " + r.booth, 0, -48);
+  x.font = "700 20px Phoenix, sans-serif"; x.fillText("MIA ✈ " + r.code + " · GATE " + r.booth, 0, -48);
   let fs = 46; x.font = `800 ${fs}px Phoenix, sans-serif`;
   while (x.measureText(p.country.toUpperCase()).width > 170 && fs > 22) { fs -= 2; x.font = `800 ${fs}px Phoenix, sans-serif`; }
   x.fillText(p.country.toUpperCase(), 0, 2);
@@ -190,7 +190,7 @@ function flip(f){
 function showSheet(p){
   const a = artist(p.artist), r = room(p.room);
   $("#sheet").style.setProperty("--c", r.color);
-  $("#s-lot").textContent = `${p.country} · Gate ${r.booth} · ${r.region}`;
+  $("#s-lot").textContent = `${r.name} · ${r.region}${r.country !== r.region ? ", " + r.country : ""}`;
   $("#s-title").textContent = p.title;
   $("#s-by").textContent = `by ${a.name}, ${a.grade}`;
   $("#s-more").href = "index.html#" + a.id;

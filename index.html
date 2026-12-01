@@ -32,7 +32,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const initials = n => n.split(" ").map(w => w[0]).join("").slice(0,2);
 const artistColor = a => { const w = worksBy(a.id)[0]; return w ? room(w.room).color : "#1D3E70"; };
 
-const tickText = PIECES.map(p => `MIA → ${p.country.toUpperCase()} · GATE ${room(p.room).booth} · ON TIME`).join("  ✈  ") + "  ✈  ";
+const tickText = ROOMS.map(r => `MIA → ${r.code}  ${r.region.toUpperCase()}${r.region !== r.country ? ", " + r.country.toUpperCase() : ""} · GATE ${r.booth} · ON TIME · ${inRoom(r.id).length} WORKS`).join("   ✈   ") + "   ✈   ";
 $("#tick").textContent = tickText.repeat(6);
 $("#foot").textContent = `${EVENT.name} · ${EVENT.place} · ${EVENT.dates}`;
 
@@ -44,7 +44,6 @@ function work(p){
 }
 
 function Home(){
-  const countries = [...new Set(PIECES.map(p => p.country))];
   return `<section class="hero"><div class="rays"></div><div class="sun"></div>
     <svg class="routes" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
       <path d="M-20 520 Q 300 80 640 300 T 1240 120"/><path d="M-20 200 Q 420 40 760 220 T 1240 420"/><path d="M80 620 Q 500 260 1240 300"/></svg>
@@ -58,7 +57,7 @@ function Home(){
         <div><small>Passenger</small><b>You</b></div>
         <div><small>From</small><b>MIA</b></div>
         <div class="arrow">✈</div>
-        <div><small>To</small><b>${countries.length} countries</b></div>
+        <div><small>To</small><b>${ROOMS.map(r => r.code).join(" · ")}</b></div>
         <div><small>Gates</small><b>${ROOMS.map(r => r.booth).join(" · ")}</b></div>
         <div><small>Date</small><b>${esc(EVENT.dates)}</b></div>
       </div>
@@ -68,16 +67,16 @@ function Home(){
   <div class="wrap">
     <div class="sh"><div><div class="eyebrow">How it works</div><h2>Board. Scan. <span class="em">Flip.</span></h2></div></div>
     <div class="how">
-      <div><b>01</b><h3>Pick a gate</h3><p>Three classrooms, three gates, a different part of the world in each.</p></div>
+      <div><b>01</b><h3>Pick a gate</h3><p>Three classrooms, three gates, one Basel city in each.</p></div>
       <div><b>02</b><h3>Point your camera</h3><p>Tap “Scan the art” and hold your phone up to any piece. No codes needed.</p></div>
       <div><b>03</b><h3>Watch it flip</h3><p>The artwork flips to reveal the artist and the story behind it.</p></div>
     </div>
-    <div class="sh" id="booths"><div><div class="eyebrow">Departures</div><h2>Choose your <span class="em">gate</span></h2></div><p>Each classroom is a gate to a different part of the world. Tap one to see every work inside.</p></div>
+    <div class="sh" id="booths"><div><div class="eyebrow">Departures</div><h2>Choose your <span class="em">gate</span></h2></div><p>Each classroom is a gate to a Basel city. Tap one to see every work inside.</p></div>
     <div class="floor">${ROOMS.map(r => `
       <a class="booth" href="#${r.id}" style="--c:${r.color}">
         <div class="top"><span class="letter">${r.booth}</span><span class="tag">${esc(r.where)}</span><img src="assets/img/${r.animal}.png" alt=""></div>
         <div class="body"><h3>${esc(r.region)}</h3><p>${esc(r.blurb)}</p>
-        <div class="stops">${[...new Set(inRoom(r.id).map(p => p.country))].map(c => `<span>${esc(c)}</span>`).join("")}</div>
+        <div class="stops"><span>MIA ✈ ${esc(r.code)}</span>${r.country !== r.region ? `<span>${esc(r.country)}</span>` : ""}</div>
         <div class="meta"><span>${inRoom(r.id).length} works</span><span>Board →</span></div></div>
       </a>`).join("")}
     </div>
@@ -89,7 +88,7 @@ function Home(){
 function Room(r){
   return `<div class="wrap" style="--c:${r.color}">
     <div class="phead"><div><div class="eyebrow chip"><i></i>${esc(r.name)} · ${esc(r.where)}</div>
-      <h1>${esc(r.region.split(" & ")[0])}${r.region.includes(" & ") ? ` &amp; <span class="em">${esc(r.region.split(" & ")[1])}</span>` : ""}</h1><p>${esc(r.blurb)}</p></div>
+      <h1>${esc(r.region)}${r.region !== r.country ? `, <span class="em">${esc(r.country)}</span>` : ""}</h1><p>${esc(r.blurb)}</p></div>
       <img class="mascot" src="assets/img/${r.animal}.png" alt=""></div>
     <div class="wall">${inRoom(r.id).map(work).join("")}</div></div>`;
 }
