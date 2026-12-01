@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Art BaseCamp · Student Edition</title>
+<title>Basel Around the World · BaseCamp305</title>
 <meta name="theme-color" content="#1D3E70">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,9 +13,9 @@
 </head>
 <body>
 <header class="bar"><div class="wrap">
-  <a class="brand" href="#"><img src="assets/img/logo-white.png" alt="BaseCamp305"><span>Art BaseCamp</span></a>
+  <a class="brand" href="#"><img src="assets/img/logo-white.png" alt="BaseCamp305"><span>Basel Around the World</span></a>
   <nav>
-    <a href="#" data-nav="home">Fair</a>
+    <a href="#" data-nav="home">Gates</a>
     <a href="#artists" data-nav="artists">Artists</a>
     <a href="ar.html" class="scan">📷 Scan art</a>
   </nav>
@@ -32,52 +32,64 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const initials = n => n.split(" ").map(w => w[0]).join("").slice(0,2);
 const artistColor = a => { const w = worksBy(a.id)[0]; return w ? room(w.room).color : "#1D3E70"; };
 
-const tickText = `${EVENT.name} ✦ ${EVENT.edition} ✦ ${EVENT.place} ✦ ${EVENT.dates} ✦ ${PIECES.length} works ✦ ${ARTISTS.length} artists ✦ `;
+const tickText = PIECES.map(p => `MIA → ${p.country.toUpperCase()} · GATE ${room(p.room).booth} · ON TIME`).join("  ✈  ") + "  ✈  ";
 $("#tick").textContent = tickText.repeat(6);
-$("#foot").textContent = `${EVENT.name} · ${EVENT.edition} · ${EVENT.dates}`;
+$("#foot").textContent = `${EVENT.name} · ${EVENT.place} · ${EVENT.dates}`;
 
 function work(p){
   const a = artist(p.artist), r = room(p.room);
   return `<a class="work" href="#${p.id}" style="--c:${r.color}">
     <div class="frame"><img src="${artSrc(p)}" alt="${esc(p.title)}" loading="lazy"></div>
-    <div class="wl"><div class="lot">Lot ${lot(p)} · Booth ${r.booth}</div><h4>${esc(p.title)}</h4><small>${esc(a.name)}, ${esc(a.grade)}</small></div></a>`;
+    <div class="wl"><div class="lot">Gate ${r.booth} · ${esc(p.country)}</div><h4>${esc(p.title)}</h4><small>${esc(a.name)}, ${esc(a.grade)}</small></div></a>`;
 }
 
 function Home(){
+  const countries = [...new Set(PIECES.map(p => p.country))];
   return `<section class="hero"><div class="rays"></div><div class="sun"></div>
+    <svg class="routes" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-20 520 Q 300 80 640 300 T 1240 120"/><path d="M-20 200 Q 420 40 760 220 T 1240 420"/><path d="M80 620 Q 500 260 1240 300"/></svg>
+    <div class="plane" aria-hidden="true">✈</div>
     <img class="jelly" src="assets/img/jellyfish.png" alt="">
     <img class="flamingo" src="assets/img/flamingo.png" alt="">
     <div class="wrap inner">
       <div class="eyebrow">BaseCamp305 presents</div>
-      <h1>${esc(EVENT.name)}<span class="em">${esc(EVENT.edition)}</span></h1>
-      <div class="ticket"><span>Admit all</span><span>${esc(EVENT.dates)}</span><span>Miami Beach</span></div>
+      <h1>${esc(EVENT.short)}<span class="em">${esc(EVENT.edition)}</span></h1>
+      <div class="pass">
+        <div><small>Passenger</small><b>You</b></div>
+        <div><small>From</small><b>MIA</b></div>
+        <div class="arrow">✈</div>
+        <div><small>To</small><b>${countries.length} countries</b></div>
+        <div><small>Gates</small><b>${ROOMS.map(r => r.booth).join(" · ")}</b></div>
+        <div><small>Date</small><b>${esc(EVENT.dates)}</b></div>
+      </div>
       <p>${esc(EVENT.intro)}</p>
-      <div class="ctas"><a class="btn primary" href="ar.html">📷 Scan the art</a><a class="btn" href="#booths">Browse the fair ↓</a></div>
+      <div class="ctas"><a class="btn primary" href="ar.html">📷 Scan the art</a><a class="btn" href="#booths">Choose a gate ↓</a></div>
     </div></section>
   <div class="wrap">
-    <div class="sh"><div><div class="eyebrow">How it works</div><h2>Point. Scan. <span class="em">Flip.</span></h2></div></div>
+    <div class="sh"><div><div class="eyebrow">How it works</div><h2>Board. Scan. <span class="em">Flip.</span></h2></div></div>
     <div class="how">
-      <div><b>01</b><h3>Walk the booths</h3><p>Three classrooms, three booths. Take your time with every piece.</p></div>
+      <div><b>01</b><h3>Pick a gate</h3><p>Three classrooms, three gates, a different part of the world in each.</p></div>
       <div><b>02</b><h3>Point your camera</h3><p>Tap “Scan the art” and hold your phone up to any piece. No codes needed.</p></div>
       <div><b>03</b><h3>Watch it flip</h3><p>The artwork flips to reveal the artist and the story behind it.</p></div>
     </div>
-    <div class="sh" id="booths"><div><div class="eyebrow">Floor plan</div><h2>The <span class="em">booths</span></h2></div><p>Each classroom is a booth. Tap one to see every work inside.</p></div>
+    <div class="sh" id="booths"><div><div class="eyebrow">Departures</div><h2>Choose your <span class="em">gate</span></h2></div><p>Each classroom is a gate to a different part of the world. Tap one to see every work inside.</p></div>
     <div class="floor">${ROOMS.map(r => `
       <a class="booth" href="#${r.id}" style="--c:${r.color}">
         <div class="top"><span class="letter">${r.booth}</span><span class="tag">${esc(r.where)}</span><img src="assets/img/${r.animal}.png" alt=""></div>
-        <div class="body"><h3>${esc(r.name)}</h3><p>${esc(r.blurb)}</p>
-        <div class="meta"><span>${inRoom(r.id).length} works</span><span>Enter →</span></div></div>
+        <div class="body"><h3>${esc(r.region)}</h3><p>${esc(r.blurb)}</p>
+        <div class="stops">${[...new Set(inRoom(r.id).map(p => p.country))].map(c => `<span>${esc(c)}</span>`).join("")}</div>
+        <div class="meta"><span>${inRoom(r.id).length} works</span><span>Board →</span></div></div>
       </a>`).join("")}
     </div>
-    <div class="sh"><div><div class="eyebrow">Exhibitors</div><h2>Meet the <span class="em">artists</span></h2></div><p><a class="btn" href="#artists">All ${ARTISTS.length} artists →</a></p></div>
+    <div class="sh"><div><div class="eyebrow">Travelers</div><h2>Meet the <span class="em">artists</span></h2></div><p><a class="btn" href="#artists">All ${ARTISTS.length} artists →</a></p></div>
     <div class="wall">${PIECES.slice(0,4).map(work).join("")}</div>
   </div>`;
 }
 
 function Room(r){
   return `<div class="wrap" style="--c:${r.color}">
-    <div class="phead"><div><div class="eyebrow chip"><i></i>Booth ${r.booth} · ${esc(r.where)}</div>
-      <h1>${esc(r.name.split(" & ")[0])} &amp; <span class="em">${esc(r.name.split(" & ")[1] || "")}</span></h1><p>${esc(r.blurb)}</p></div>
+    <div class="phead"><div><div class="eyebrow chip"><i></i>${esc(r.name)} · ${esc(r.where)}</div>
+      <h1>${esc(r.region.split(" & ")[0])}${r.region.includes(" & ") ? ` &amp; <span class="em">${esc(r.region.split(" & ")[1])}</span>` : ""}</h1><p>${esc(r.blurb)}</p></div>
       <img class="mascot" src="assets/img/${r.animal}.png" alt=""></div>
     <div class="wall">${inRoom(r.id).map(work).join("")}</div></div>`;
 }
@@ -91,7 +103,7 @@ function Piece(p){
         <div class="inner">
           <div class="face front"><img src="${artSrc(p)}" alt="${esc(p.title)}"><span class="hint">Tap to flip ↻</span></div>
           <div class="face back">
-            <div class="lot">Lot ${lot(p)} · Booth ${r.booth} · ${esc(p.medium)}</div>
+            <div class="lot">${esc(p.country)} · Gate ${r.booth} · ${esc(p.medium)}</div>
             <h2>${esc(p.title)}</h2>
             <div class="by">by <a href="#${a.id}">${esc(a.name)}</a>, ${esc(a.grade)}</div>
             <p>${esc(p.blurb)}</p>
@@ -102,13 +114,14 @@ function Piece(p){
       <div class="under"><button class="btn primary" id="flipbtn">↻ Flip</button></div>
     </div>
     <div class="side">
-      <div class="lot">Lot ${lot(p)} · Booth ${r.booth} · ${esc(r.name)}</div>
+      <div class="lot">${esc(r.name)} · ${esc(r.region)}</div>
       <h1>${esc(p.title)}</h1>
       <div class="facts">
+        <div><span>Destination</span><b>${esc(p.country)}</b></div>
         <div><span>Artist</span><a href="#${a.id}"><b>${esc(a.name)}</b></a></div>
         <div><span>Grade</span><b>${esc(a.grade)}</b></div>
         <div><span>Medium</span><b>${esc(p.medium)}</b></div>
-        <div><span>Booth</span><a href="#${r.id}"><b>${r.booth} · ${esc(r.where)}</b></a></div>
+        <div><span>Gate</span><a href="#${r.id}"><b>${r.booth} · ${esc(r.where)}</b></a></div>
       </div>
       <div class="pn"><a class="btn" href="#${prev.id}">← Prev</a><a class="btn" href="#${next.id}">Next →</a><a class="btn primary" href="#${a.id}">More by ${esc(a.name.split(" ")[0])}</a></div>
     </div></div></div>`;
@@ -117,11 +130,11 @@ function Piece(p){
 function Artists(){
   const list = [...ARTISTS].sort((x,y) => x.name.localeCompare(y.name));
   return `<div class="wrap">
-    <div class="phead"><div><div class="eyebrow">Exhibitor list</div><h1>The <span class="em">artists</span></h1><p>Every BaseCamp305 artist showing at ${esc(EVENT.name)}. Tap a name to see their full body of work.</p></div>
+    <div class="phead"><div><div class="eyebrow">Passenger list</div><h1>The <span class="em">artists</span></h1><p>Every BaseCamp305 artist on this trip. Tap a name to open their passport and see all their work.</p></div>
       <img class="mascot" src="assets/img/seahorse.png" alt=""></div>
     <div class="roster">${list.map((a,i) => `
       <a class="row" href="#${a.id}"><span class="n">${String(i+1).padStart(2,"0")}</span>
-        <div><h3>${esc(a.name)}</h3><small>${esc(a.grade)} · ${worksBy(a.id).length} work${worksBy(a.id).length === 1 ? "" : "s"}</small></div>
+        <div><h3>${esc(a.name)}</h3><small>${esc(a.grade)} · ${[...new Set(worksBy(a.id).map(p => p.country))].join(", ")}</small></div>
         <div class="minis">${worksBy(a.id).slice(0,4).map(p => `<img src="${artSrc(p)}" alt="">`).join("")}</div>
         <span class="go">→</span></a>`).join("")}
     </div></div>`;
@@ -130,8 +143,9 @@ function Artists(){
 function Artist(a){
   return `<div class="wrap" style="--c:${artistColor(a)}">
     <div class="phead"><div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap"><div class="avatar">${esc(initials(a.name))}</div>
-      <div><div class="eyebrow">${esc(a.grade)} · Exhibiting artist</div><h1>${esc(a.name)}</h1><p>${esc(a.bio)}</p>
-      <div class="tags">${(a.mediums||[]).map(m => `<span>${esc(m)}</span>`).join("")}</div></div></div></div>
+      <div><div class="eyebrow">Passport · ${esc(a.grade)}</div><h1>${esc(a.name)}</h1><p>${esc(a.bio)}</p>
+      <div class="tags">${(a.mediums||[]).map(m => `<span>${esc(m)}</span>`).join("")}</div></div></div>
+      <div class="stamps">${worksBy(a.id).map((p,i) => `<span class="stamp" style="--c:${room(p.room).color};--r:${[-8,6,-3,10][i%4]}deg"><small>Gate ${room(p.room).booth}</small>${esc(p.country)}<small>${esc(EVENT.dates)}</small></span>`).join("")}</div></div>
     <div class="wall">${worksBy(a.id).map(work).join("")}</div></div>`;
 }
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>Scan the art · Art BaseCamp</title>
+<title>Scan the art · Basel Around the World</title>
 <meta name="theme-color" content="#1D3E70">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,7 +75,7 @@
 <!-- start screen (camera needs a tap on iOS) -->
 <div class="state on" id="start">
   <img class="m" src="assets/img/flamingo.png" alt="">
-  <div class="eyebrow">Art BaseCamp</div>
+  <div class="eyebrow">Basel Around the World</div>
   <h2>Scan the <span class="em">art</span></h2>
   <p>We'll use your camera to recognize each piece. Point it at any artwork and watch it flip.</p>
   <div class="ctas"><button class="btn primary" id="go">📷 Start camera</button><a class="btn" href="index.html">Browse instead</a></div>
@@ -118,7 +118,7 @@ function backCanvas(p, i){
   for (let k = 0; k < 14; k++) { x.rotate(Math.PI / 28); x.fillRect(0, -6, -W * 1.6, 12); } x.restore();
   x.fillStyle = "#fff"; x.textBaseline = "top";
   x.font = "800 30px Phoenix, sans-serif";
-  x.fillText(`LOT ${lot(p)}  ·  BOOTH ${r.booth}`.split("").join(String.fromCharCode(8202)), pad, pad);
+  x.fillText(`${p.country.toUpperCase()}  ·  GATE ${r.booth}`.split("").join(String.fromCharCode(8202)), pad, pad);
   x.font = "800 96px Phoenix, sans-serif";
   let y = wrap(x, p.title, pad, pad + 70, W - pad * 2, 100);
   x.font = "700 44px Phoenix, sans-serif";
@@ -126,9 +126,20 @@ function backCanvas(p, i){
   x.fillRect(pad, y + 26, 90, 6);
   x.font = "400 44px Phoenix, sans-serif";
   y = wrap(x, p.blurb, pad, y + 70, W - pad * 2, 62);
-  if (p.quote) { x.font = "italic 400 54px 'Instrument Serif', Georgia, serif"; wrap(x, "“" + p.quote + "”", pad, Math.max(y + 30, H - pad - 180), W - pad * 2, 62); }
+  if (p.quote) { x.font = "italic 400 54px 'Instrument Serif', Georgia, serif"; wrap(x, "“" + p.quote + "”", pad, Math.max(y + 30, H - pad - 200), W - pad * 2 - 250, 58); }
   x.font = "700 28px Phoenix, sans-serif"; x.globalAlpha = .85;
   x.fillText(p.medium.toUpperCase(), pad, H - pad - 10);
+  // passport stamp
+  x.save(); x.globalAlpha = .9; x.translate(W - 190, H - 200); x.rotate(-0.2);
+  x.strokeStyle = "#fff"; x.lineWidth = 7; x.beginPath(); x.arc(0, 0, 110, 0, Math.PI * 2); x.stroke();
+  x.lineWidth = 3; x.beginPath(); x.arc(0, 0, 94, 0, Math.PI * 2); x.stroke();
+  x.textAlign = "center"; x.textBaseline = "middle";
+  x.font = "700 20px Phoenix, sans-serif"; x.fillText("BASEL · GATE " + r.booth, 0, -48);
+  let fs = 46; x.font = `800 ${fs}px Phoenix, sans-serif`;
+  while (x.measureText(p.country.toUpperCase()).width > 170 && fs > 22) { fs -= 2; x.font = `800 ${fs}px Phoenix, sans-serif`; }
+  x.fillText(p.country.toUpperCase(), 0, 2);
+  x.font = "700 18px Phoenix, sans-serif"; x.fillText("✈ " + EVENT.dates.toUpperCase(), 0, 50);
+  x.restore();
   return c;
 }
 async function frontImage(p, i){
@@ -179,7 +190,7 @@ function flip(f){
 function showSheet(p){
   const a = artist(p.artist), r = room(p.room);
   $("#sheet").style.setProperty("--c", r.color);
-  $("#s-lot").textContent = `Lot ${lot(p)} · Booth ${r.booth} · ${r.name}`;
+  $("#s-lot").textContent = `${p.country} · Gate ${r.booth} · ${r.region}`;
   $("#s-title").textContent = p.title;
   $("#s-by").textContent = `by ${a.name}, ${a.grade}`;
   $("#s-more").href = "index.html#" + a.id;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Staff · Build AR targets · Art BaseCamp</title>
+<title>Staff · Build AR targets · Basel Around the World</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="style.css">
 <script src="data.js"></script>
@@ -40,7 +40,7 @@ const files = {};
 
 $("#list").innerHTML = PIECES.map((p, i) => `
   <div class="it"><img id="th${i}" src="${artSrc(p)}" alt="">
-    <div><b>Lot ${lot(p)} · ${p.title}</b><small>${artist(p.artist).name} · Booth ${room(p.room).booth}</small><div id="st${i}" class="ph">${p.photo ? "Using " + p.photo : "Placeholder"}</div></div>
+    <div><b>${lot(p)} · ${p.title}</b><small>${artist(p.artist).name} · Gate ${room(p.room).booth} · ${p.country}</small><div id="st${i}" class="ph">${p.photo ? "Using " + p.photo : "Placeholder"}</div></div>
     <label class="btn">Photo<input type="file" accept="image/*" data-i="${i}" hidden></label></div>`).join("");
 document.querySelectorAll("input[type=file]").forEach(inp => inp.addEventListener("change", () => {
   const i = +inp.dataset.i, f = inp.files[0]; if (!f) return;

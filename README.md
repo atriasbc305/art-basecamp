@@ -1,6 +1,6 @@
-# Art BaseCamp: Student Edition
+# Basel Around the World
 
-BaseCamp305's student art fair site. Three classroom "booths", artist profiles, and camera AR: point a phone at a piece and it flips to show its story.
+BaseCamp305's student art fair site. Three classroom "gates" (regions of the world), artist profiles, and camera AR: point a phone at a piece and it flips to show its story.
 
 - `index.html`: browse the fair (booths, pieces, artists)
 - `ar.html`: camera AR (MindAR image tracking + A-Frame)
