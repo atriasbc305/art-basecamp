@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff · Build AR targets · Art BaseCamp</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+<script src="data.js"></script>
+<style>
+  .list{border-top:2px solid var(--navy);margin-bottom:24px}
+  .it{display:grid;grid-template-columns:70px 1fr auto;gap:16px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--rule)}
+  .it img{width:64px;height:80px;object-fit:cover;border-radius:4px;background:#fff}
+  .it b{display:block}
+  .it small{color:var(--soft)}
+  .it .ok{color:#13A36B;font-weight:800;font-size:13px}
+  .it .ph{color:var(--soft);font-size:13px}
+  .note{background:#fff;border:2px dashed var(--navy);border-radius:14px;padding:16px 18px;line-height:1.55;margin:24px 0}
+  progress{width:100%;height:14px}
+  pre{background:#fff;border:1.5px solid var(--rule);border-radius:12px;padding:14px;overflow:auto;font-size:13px}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><a class="brand" href="index.html"><img src="assets/img/logo-white.png" alt="BaseCamp305"><span>Staff · AR setup</span></a></div></header>
+<main class="wrap">
+  <div class="phead"><div><div class="eyebrow">Staff only</div><h1>Build the <span class="em">AR targets</span></h1>
+    <p>Add a photo of each finished piece, then build. This makes the <b>targets.mind</b> file the camera uses to recognize the art.</p></div></div>
+  <div class="note"><b>Photo tips:</b> shoot each piece straight on, filling the frame, in the same light as the room. Crop out the wall. Busy, detailed pieces scan best; plain or very dark ones scan worst.<br>
+    Pieces without a photo use their placeholder (fine for testing only).</div>
+  <div class="list" id="list"></div>
+  <div class="ctas" style="justify-content:flex-start"><button class="btn primary" id="build">Build targets.mind</button></div>
+  <div id="out" style="margin:24px 0 60px"></div>
+</main>
+
+<script type="module">
+import "./vendor/mind-ar/mindar-image.prod.js";
+const { room, artist, lot, artSrc } = ABC;
+const $ = s => document.querySelector(s);
+const files = {};
+
+$("#list").innerHTML = PIECES.map((p, i) => `
+  <div class="it"><img id="th${i}" src="${artSrc(p)}" alt="">
+    <div><b>Lot ${lot(p)} · ${p.title}</b><small>${artist(p.artist).name} · Booth ${room(p.room).booth}</small><div id="st${i}" class="ph">${p.photo ? "Using " + p.photo : "Placeholder"}</div></div>
+    <label class="btn">Photo<input type="file" accept="image/*" data-i="${i}" hidden></label></div>`).join("");
+document.querySelectorAll("input[type=file]").forEach(inp => inp.addEventListener("change", () => {
+  const i = +inp.dataset.i, f = inp.files[0]; if (!f) return;
+  files[i] = f; const u = URL.createObjectURL(f); $("#th" + i).src = u;
+  $("#st" + i).className = "ok"; $("#st" + i).textContent = "✓ " + f.name;
+}));
+
+const load = src => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+async function images(){
+  const out = [];
+  for (let i = 0; i < PIECES.length; i++) {
+    const src = files[i] ? URL.createObjectURL(files[i]) : artSrc(PIECES[i]);
+    let im = await load(src);
+    // rasterize (SVG placeholders and huge photos) to a max 1000px canvas
+    const s = Math.min(1, 1000 / Math.max(im.naturalWidth || 400, im.naturalHeight || 500));
+    const c = document.createElement("canvas"); c.width = Math.round((im.naturalWidth || 400) * s); c.height = Math.round((im.naturalHeight || 500) * s);
+    c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+    out.push(await load(c.toDataURL("image/jpeg", .92)));
+  }
+  return out;
+}
+async function compile(onProgress){
+  const imgs = await images();
+  const compiler = new window.MINDAR.IMAGE.Compiler();
+  await compiler.compileImageTargets(imgs, onProgress || (() => {}));
+  const buf = await compiler.exportData();
+  return { buf, aspects: imgs.map(im => +(im.height / im.width).toFixed(3)) };
+}
+window.compileForTest = async () => { const { buf, aspects } = await compile(); let s = ""; const b = new Uint8Array(buf); for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return { b64: btoa(s), aspects }; };
+
+$("#build").addEventListener("click", async () => {
+  $("#build").disabled = true;
+  $("#out").innerHTML = `<p><b>Building…</b> this can take a minute or two.</p><progress id="pg" max="100" value="0"></progress>`;
+  try {
+    const { buf, aspects } = await compile(p => $("#pg").value = p);
+    const url = URL.createObjectURL(new Blob([buf]));
+    $("#out").innerHTML = `<p><b>Done!</b> Download the file and put it in the site's main folder (replace the old one).</p>
+      <a class="btn primary" href="${url}" download="targets.mind">⬇ Download targets.mind</a>
+      <p style="margin-top:22px">Also set each piece's <b>aspect</b> in data.js so the flip card matches the art's shape:</p>
+      <pre>${PIECES.map((p, i) => `${p.id}: aspect: ${aspects[i]}`).join("\n")}</pre>`;
+  } catch (e) { $("#out").innerHTML = `<p>Something went wrong: ${String(e.message || e)}</p>`; }
+  $("#build").disabled = false;
+});
+</script>
+</body>
+</html>
