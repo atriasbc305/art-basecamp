@@ -3,103 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Basel Around the World · BaseCamp305</title>
-<meta name="theme-color" content="#1D3E70">
+<title>Gallery305: Basel Around the World</title>
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="data.js"></script>
 </head>
 <body>
-<header class="bar"><div class="wrap">
-  <a class="brand" href="#"><img src="assets/img/logo-white.png" alt="BaseCamp305"><span>Basel Around the World</span></a>
+<header class="site"><div class="wrap">
+  <a class="mark" href="#"><b>Basel Around the World</b><small>Gallery305 · BaseCamp305</small></a>
   <nav>
-    <a href="#" data-nav="home">Gates</a>
+    <a href="#" data-nav="home">Cities</a>
     <a href="#artists" data-nav="artists">Artists</a>
-    <a href="ar.html" class="scan">📷 Scan art</a>
+    <a href="ar.html" class="scan">Scan art</a>
   </nav>
 </div></header>
 <main id="app"></main>
-<a class="btn pink fab" href="ar.html">📷 Scan art</a>
-<footer><div class="wrap"><img src="assets/img/logo-white.png" alt="BaseCamp305"><span id="foot"></span></div></footer>
+<footer><div class="wrap"><span class="big">Basel Around the World</span>
+  <span>Gallery305 · BaseCamp305 · Miami Beach · <span id="foot"></span></span></div></footer>
 
 <script>
 const { room, artist, piece, lot, artSrc, worksBy, inRoom } = ABC;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const initials = n => n.split(" ").map(w => w[0]).join("").slice(0,2);
-const artistColor = a => { const w = worksBy(a.id)[0]; return w ? room(w.room).color : "#1D3E70"; };
-
-$("#foot").textContent = `${EVENT.name} · ${EVENT.place} · ${EVENT.dates}`;
+const artistColor = a => { const w = worksBy(a.id)[0]; return w ? room(w.room).color : "#111"; };
+$("#foot").textContent = EVENT.dates;
 
 function work(p){
   const a = artist(p.artist), r = room(p.room);
-  return `<a class="work" href="#${p.id}" style="--c:${r.color}">
-    <div class="frame"><img src="${artSrc(p)}" alt="${esc(p.title)}" loading="lazy"></div>
-    <div class="wl"><div class="lot">Gate ${r.booth} · ${esc(p.country)}</div><h4>${esc(p.title)}</h4><small>${esc(a.name)}, ${esc(a.grade)}</small></div></a>`;
+  return `<a class="work" href="#${p.id}"><div class="im"><img src="${artSrc(p)}" alt="${esc(p.title)}" loading="lazy"></div>
+    <div class="cap"><b>${esc(a.name)}</b><br><i>${esc(p.title)}</i><small>${esc(p.medium)} · ${esc(r.region)}</small></div></a>`;
 }
 
+/* abstract print tiles (the show's visual language) */
+function tile(k){
+  const P=["#FF2E93","#2547D0","#FF7A1A","#FFD21F","#111","#fff"];
+  const w=(b)=>`<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${b}</svg>`;
+  switch(k%8){
+    case 0: { let s='<rect width="100" height="100" fill="#fff"/>'; for(let y=0;y<5;y++)for(let x=0;x<5;x++) if((x+y)%2==0) s+=`<rect x="${x*20}" y="${y*20}" width="20" height="20" fill="#111"/>`; return w(s); }
+    case 1: return w(`<rect width="100" height="100" fill="#FFD21F"/><path d="M-10 20 C 30 -10 60 50 110 20 L110 38 C 60 68 30 8 -10 38Z" fill="#FF2E93"/><path d="M-10 52 C 30 22 60 82 110 52 L110 70 C 60 100 30 40 -10 70Z" fill="#2547D0"/><path d="M-10 84 C 30 54 60 114 110 84 L110 102 L-10 102Z" fill="#FF7A1A"/>`);
+    case 2: return w(`<rect width="100" height="100" fill="#2547D0"/><circle cx="30" cy="70" r="38" fill="#FF2E93"/><path d="M50 0 L100 0 L100 60Z" fill="#FFD21F"/><rect x="58" y="62" width="42" height="38" fill="#fff"/>`);
+    case 3: { let s='<rect width="100" height="100" fill="#fff"/>'; [[22,24,13,"#FF2E93"],[60,30,9,"#2547D0"],[38,66,16,"#FF7A1A"],[80,76,11,"#FFD21F"],[78,12,5,"#111"],[12,78,6,"#2547D0"],[58,52,4,"#FF2E93"]].forEach(c=>s+=`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="${c[3]}"/>`); return w(s); }
+    case 4: { let s='<rect width="100" height="100" fill="#fff"/>'; for(let a=0;a<8;a++){const r=a*Math.PI/4;s+=`<ellipse cx="${50+Math.cos(r)*20}" cy="${50+Math.sin(r)*20}" rx="15" ry="9" transform="rotate(${a*45} ${50+Math.cos(r)*20} ${50+Math.sin(r)*20})" fill="#111"/>`;} return w(s+'<circle cx="50" cy="50" r="10" fill="#FFD21F"/>'); }
+    case 5: return w(`<rect width="100" height="100" fill="#FF7A1A"/><path d="M0 100 L0 40 Q 50 -10 100 40 L100 100Z" fill="#FF2E93"/><circle cx="50" cy="66" r="22" fill="#fff"/><circle cx="50" cy="66" r="10" fill="#2547D0"/>`);
+    case 6: { let s='<rect width="100" height="100" fill="#fff"/>'; for(let y=0;y<5;y++)for(let x=0;x<5;x++) s+=`<circle cx="${10+x*20}" cy="${10+y*20}" r="6" fill="#111"/>`; return w(s); }
+    default: return w(`<rect width="100" height="100" fill="#fff"/><path d="M10 80 C 10 20 50 20 50 50 S 90 80 90 20" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/><path d="M10 95 C 30 60 60 90 90 55" fill="none" stroke="#FF2E93" stroke-width="5" stroke-linecap="round"/>`);
+  }
+}
+const cityName = r => r.region + (r.region !== r.country ? ", " + r.country : "");
+
 function Home(){
-  return `<section class="hero"><div class="rays"></div><div class="sun"></div>
-    <svg class="routes" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M-20 520 Q 300 80 640 300 T 1240 120"/><path d="M-20 200 Q 420 40 760 220 T 1240 420"/><path d="M80 620 Q 500 260 1240 300"/></svg>
-    <div class="plane" aria-hidden="true">✈</div>
-    <img class="jelly" src="assets/img/jellyfish.png" alt="">
-    <img class="flamingo" src="assets/img/flamingo.png" alt="">
-    <div class="wrap inner">
-      <div class="eyebrow">BaseCamp305 presents</div>
-      <h1>${esc(EVENT.short)}<span class="em">${esc(EVENT.edition)}</span></h1>
-      <div class="pass">
-        <div><small>Passenger</small><b>You</b></div>
-        <div><small>From</small><b>MIA</b></div>
-        <div class="arrow">✈</div>
-        <div><small>To</small><b>${ROOMS.map(r => r.code).join(" · ")}</b></div>
-        <div><small>Gates</small><b>${ROOMS.map(r => r.booth).join(" · ")}</b></div>
-        <div><small>Date</small><b>${esc(EVENT.dates)}</b></div>
+  const feat = ROOMS.map(r => inRoom(r.id)[0]);
+  return `<div class="wrap">
+    <section class="hero">
+      <h1><span>Basel</span><span>Around the World</span></h1>
+      <div class="prints">${[0,1,2,3,4,5,6,7].map(k => `<div>${tile(k)}</div>`).join("")}</div>
+      <div class="meta3">
+        <div><small>Dates</small><b>${esc(EVENT.dates)}</b></div>
+        <div><small>Where</small><b>BaseCamp305, Miami Beach</b></div>
+        <div><small>Cities</small><b>${ROOMS.map(r => esc(r.region)).join(" · ")}</b></div>
+        <div><small>Artists</small><b>${ARTISTS.length} artists · ${PIECES.length} works</b></div>
       </div>
-      <p>${esc(EVENT.intro)}</p>
-      <div class="ctas"><a class="btn primary" href="ar.html">📷 Scan the art</a><a class="btn" href="#booths">Choose a gate ↓</a></div>
-    </div></section>
-  <div class="wrap">
-    <div class="sh"><div><div class="eyebrow">How it works</div><h2>Board. Scan. <span class="em">Flip.</span></h2></div></div>
-    <div class="how">
-      <div><b>01</b><h3>Pick a gate</h3><p>Three classrooms, three gates, one Basel city in each.</p></div>
-      <div><b>02</b><h3>Point your camera</h3><p>Tap “Scan the art” and hold your phone up to any piece. No codes needed.</p></div>
-      <div><b>03</b><h3>Watch it flip</h3><p>The artwork flips to reveal the artist and the story behind it.</p></div>
-    </div>
-    <div class="sh" id="booths"><div><div class="eyebrow">Departures</div><h2>Choose your <span class="em">gate</span></h2></div><p>Each classroom is a gate to a Basel city. Tap one to see every work inside.</p></div>
-    <div class="floor">${ROOMS.map(r => `
-      <a class="booth" href="#${r.id}" style="--c:${r.color}">
-        <div class="top"><span class="letter">${r.booth}</span><span class="tag">${esc(r.where)}</span><img src="assets/img/${r.animal}.png" alt=""></div>
-        <div class="body"><h3>${esc(r.region)}</h3><p>${esc(r.blurb)}</p>
-        <div class="stops"><span>MIA ✈ ${esc(r.code)}</span>${r.country !== r.region ? `<span>${esc(r.country)}</span>` : ""}</div>
-        <div class="meta"><span>${inRoom(r.id).length} works</span><span>Board →</span></div></div>
+      <p class="lede">${esc(EVENT.intro)}</p>
+      <div class="ctas"><a class="btn primary" href="ar.html">Scan the art</a><a class="btn" href="#cities">Explore the cities</a></div>
+    </section>
+
+    <div class="sh" id="cities"><h2>Cities</h2><a href="#artists">All artists →</a></div>
+    <div class="cities">${ROOMS.map(r => `
+      <a class="city" href="#${r.id}" style="--c:${r.color}">
+        <span class="gn">Gate ${r.booth}</span><h3>${esc(r.region)}</h3>
+        <span class="cnt"><i></i>${inRoom(r.id).length} works</span>
+        <span class="minis">${inRoom(r.id).slice(0,3).map(p => `<img src="${artSrc(p)}" alt="">`).join("")}</span>
       </a>`).join("")}
     </div>
-    <div class="sh"><div><div class="eyebrow">Travelers</div><h2>Meet the <span class="em">artists</span></h2></div><p><a class="btn" href="#artists">All ${ARTISTS.length} artists →</a></p></div>
-    <div class="wall">${PIECES.slice(0,4).map(work).join("")}</div>
+
+    <div class="sh"><h2>Featured works</h2></div>
+    <div class="works">${feat.map(work).join("")}</div>
+
+    <div class="sh"><h2>Artists</h2><a href="#artists">Index →</a></div>
+    <div class="names">${[...ARTISTS].sort((x,y) => x.name.localeCompare(y.name)).map(a => `<a href="#${a.id}">${esc(a.name)}<small>${esc(a.grade)}</small></a>`).join("")}</div>
+
   </div>`;
 }
 
 function Room(r){
+  const i = ROOMS.indexOf(r);
   return `<div class="wrap" style="--c:${r.color}">
-    <div class="phead"><div><div class="eyebrow chip"><i></i>${esc(r.name)} · ${esc(r.where)}</div>
-      <h1>${esc(r.region)}${r.region !== r.country ? `, <span class="em">${esc(r.country)}</span>` : ""}</h1><p>${esc(r.blurb)}</p></div>
-      <img class="mascot" src="assets/img/${r.animal}.png" alt=""></div>
-    <div class="wall">${inRoom(r.id).map(work).join("")}</div></div>`;
+    <div class="crumbs"><a href="#">Cities</a> / ${esc(r.region)}</div>
+    <div class="phead"><div class="eyebrow"><i></i>Gate ${r.booth} · ${esc(r.where)}</div>
+      <h1>${esc(r.region)}</h1><p>${esc(r.blurb)}</p></div>
+    <div class="works four">${inRoom(r.id).map(work).join("")}</div>
+    <div class="sh"><h2>Next city</h2></div>
+    <a class="city" style="--c:${ROOMS[(i+1)%ROOMS.length].color};display:grid;margin-bottom:60px" href="#${ROOMS[(i+1)%ROOMS.length].id}"><span class="gn">Gate ${ROOMS[(i+1)%ROOMS.length].booth}</span><h3>${esc(ROOMS[(i+1)%ROOMS.length].region)}</h3><span class="cnt">→</span><span></span></a>
+  </div>`;
 }
 
 function Piece(p){
   const a = artist(p.artist), r = room(p.room), list = inRoom(p.room), i = list.indexOf(p);
   const prev = list[(i - 1 + list.length) % list.length], next = list[(i + 1) % list.length];
-  return `<div class="wrap"><div class="piece" style="--c:${r.color}">
+  return `<div class="wrap" style="--c:${r.color}">
+    <div class="crumbs"><a href="#">Cities</a> / <a href="#${r.id}">${esc(r.region)}</a> / ${esc(p.title)}</div>
+    <div class="piece">
     <div>
       <div class="flip" id="flip" role="button" tabindex="0" aria-label="Flip the artwork">
         <div class="inner">
           <div class="face front"><img src="${artSrc(p)}" alt="${esc(p.title)}"><span class="hint">Tap to flip ↻</span></div>
           <div class="face back">
-            <div class="lot">${esc(p.country)} · Gate ${r.booth} · ${esc(p.medium)}</div>
+            <div class="lot">${esc(r.region)} · Gate ${r.booth} · ${esc(p.medium)}</div>
             <h2>${esc(p.title)}</h2>
             <div class="by">by <a href="#${a.id}">${esc(a.name)}</a>, ${esc(a.grade)}</div>
             <p>${esc(p.blurb)}</p>
@@ -107,17 +119,16 @@ function Piece(p){
           </div>
         </div>
       </div>
-      <div class="under"><button class="btn primary" id="flipbtn">↻ Flip</button></div>
+      <div class="under"><button class="btn" id="flipbtn">↻ Flip</button></div>
     </div>
     <div class="side">
-      <div class="lot">${esc(r.name)} · ${esc(r.region)}</div>
+      <div class="lot">${esc(r.region)} · Gate ${r.booth}</div>
       <h1>${esc(p.title)}</h1>
       <div class="facts">
-        <div><span>Destination</span><b>${esc(p.country)}</b></div>
         <div><span>Artist</span><a href="#${a.id}"><b>${esc(a.name)}</b></a></div>
         <div><span>Grade</span><b>${esc(a.grade)}</b></div>
         <div><span>Medium</span><b>${esc(p.medium)}</b></div>
-        <div><span>Gate</span><a href="#${r.id}"><b>${r.booth} · ${esc(r.where)}</b></a></div>
+        <div><span>City</span><a href="#${r.id}"><b>${esc(cityName(r))}</b></a></div>
       </div>
       <div class="pn"><a class="btn" href="#${prev.id}">← Prev</a><a class="btn" href="#${next.id}">Next →</a><a class="btn primary" href="#${a.id}">More by ${esc(a.name.split(" ")[0])}</a></div>
     </div></div></div>`;
@@ -126,11 +137,10 @@ function Piece(p){
 function Artists(){
   const list = [...ARTISTS].sort((x,y) => x.name.localeCompare(y.name));
   return `<div class="wrap">
-    <div class="phead"><div><div class="eyebrow">Passenger list</div><h1>The <span class="em">artists</span></h1><p>Every BaseCamp305 artist on this trip. Tap a name to open their passport and see all their work.</p></div>
-      <img class="mascot" src="assets/img/seahorse.png" alt=""></div>
+    <div class="phead"><div class="eyebrow">Index</div><h1>Artists</h1><p>Every BaseCamp305 artist in ${esc(EVENT.name)}. Select a name to see all their work.</p></div>
     <div class="roster">${list.map((a,i) => `
       <a class="row" href="#${a.id}"><span class="n">${String(i+1).padStart(2,"0")}</span>
-        <div><h3>${esc(a.name)}</h3><small>${esc(a.grade)} · ${[...new Set(worksBy(a.id).map(p => p.country))].join(", ")}</small></div>
+        <h3>${esc(a.name)}</h3><small class="g">${esc(a.grade)} · ${[...new Set(worksBy(a.id).map(p => room(p.room).region))].join(", ")}</small>
         <div class="minis">${worksBy(a.id).slice(0,4).map(p => `<img src="${artSrc(p)}" alt="">`).join("")}</div>
         <span class="go">→</span></a>`).join("")}
     </div></div>`;
@@ -138,18 +148,18 @@ function Artists(){
 
 function Artist(a){
   return `<div class="wrap" style="--c:${artistColor(a)}">
-    <div class="phead"><div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap"><div class="avatar">${esc(initials(a.name))}</div>
-      <div><div class="eyebrow">Passport · ${esc(a.grade)}</div><h1>${esc(a.name)}</h1><p>${esc(a.bio)}</p>
-      <div class="tags">${(a.mediums||[]).map(m => `<span>${esc(m)}</span>`).join("")}</div></div></div>
-      <div class="stamps">${worksBy(a.id).map((p,i) => `<span class="stamp" style="--c:${room(p.room).color};--r:${[-8,6,-3,10][i%4]}deg"><small>Gate ${room(p.room).booth}</small>${esc(p.country)}<small>${esc(EVENT.dates)}</small></span>`).join("")}</div></div>
-    <div class="wall">${worksBy(a.id).map(work).join("")}</div></div>`;
+    <div class="crumbs"><a href="#artists">Artists</a> / ${esc(a.name)}</div>
+    <div class="phead"><div class="eyebrow">${esc(a.grade)}</div><h1>${esc(a.name)}</h1><p>${esc(a.bio)}</p>
+      <div class="tags">${(a.mediums||[]).map(m => `<span>${esc(m)}</span>`).join("")}</div>
+      <div class="stamps">${worksBy(a.id).map((p,i) => `<span class="stamp" style="--c:${room(p.room).color};--r:${[-8,6,-3,10][i%4]}deg"><small>Gate ${room(p.room).booth}</small>${esc(room(p.room).region)}<small>${esc(EVENT.dates)}</small></span>`).join("")}</div></div>
+    <div class="works four" style="margin-bottom:80px">${worksBy(a.id).map(work).join("")}</div></div>`;
 }
 
 let last = null;
 function render(){
   const h = decodeURIComponent(location.hash.slice(1));
   let html, nav = "home";
-  if (!h || h === "booths") html = Home();
+  if (!h || h === "cities") html = Home();
   else if (h === "artists") { html = Artists(); nav = "artists"; }
   else if (room(h)) html = Room(room(h));
   else if (piece(h)) html = Piece(piece(h));
@@ -157,7 +167,7 @@ function render(){
   else html = Home();
   $("#app").innerHTML = html;
   document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === nav));
-  if (h === "booths") document.getElementById("booths")?.scrollIntoView();
+  if (h === "cities") document.getElementById("cities")?.scrollIntoView();
   else if (h !== last) scrollTo(0, 0);
   last = h;
   const f = $("#flip");

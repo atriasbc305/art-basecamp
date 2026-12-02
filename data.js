@@ -23,11 +23,11 @@ window.EVENT = {
 
 /* Each classroom is a departure "gate" to one of the Basel cities */
 window.ROOMS = [
-  { id:"gate-a", booth:"A", name:"Gate A", region:"Hong Kong", country:"Hong Kong",   code:"HKG", color:"#E87A9E", animal:"jellyfish", where:"Classroom 1",
+  { id:"gate-a", booth:"A", name:"Gate A", region:"Hong Kong", country:"Hong Kong",   code:"HKG", color:"#FF2E93", animal:"jellyfish", where:"Classroom 1",
     blurb:"Neon signs, night markets, the harbour and the Peak tram." },
-  { id:"gate-b", booth:"B", name:"Gate B", region:"Basel",     country:"Switzerland", code:"BSL", color:"#0490C2", animal:"seahorse",  where:"Classroom 2",
+  { id:"gate-b", booth:"B", name:"Gate B", region:"Basel",     country:"Switzerland", code:"BSL", color:"#2547D0", animal:"seahorse",  where:"Classroom 2",
     blurb:"Where it all started: the Rhine, red rooftops, mountains and old town streets." },
-  { id:"gate-c", booth:"C", name:"Gate C", region:"Paris",     country:"France",      code:"CDG", color:"#2FB3AE", animal:"flamingo",  where:"Classroom 3",
+  { id:"gate-c", booth:"C", name:"Gate C", region:"Paris",     country:"France",      code:"CDG", color:"#FF7A1A", animal:"flamingo",  where:"Classroom 3",
     blurb:"Cafés, bridges over the Seine, museums and the Eiffel Tower." }
 ];
 
@@ -107,17 +107,17 @@ window.ABC = (() => {
   // placeholder artwork until real photos are added (3 styles, varied per piece)
   function placeholderSVG(p){
     const r = rng(p.id + p.title), c = room(p.room).color, style = PIECES.indexOf(p) % 3;
-    const pal = [c, "#1D3E70", "#FFC93C", "#FBF6EE", "#E87A9E", "#4AC2BF", "#0490C2"];
+    const pal = [c, "#111111", "#FFD21F", "#FFFFFF", "#FF2E93", "#2547D0", "#FF7A1A"];
     const pick = () => pal[Math.floor(r() * pal.length)];
-    let s = `<svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="#FBF6EE"/>`;
+    let s = `<svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="#fff"/>`;
     if (style === 1) {
       for (let y = 0; y < 13; y++) for (let x = 0; x < 10; x++) if (r() > .45) s += `<rect x="${x*40}" y="${y*40}" width="40" height="40" fill="${pick()}"/>`;
     } else if (style === 2) {
       for (let i = 0; i < 8; i++) { const x = r()*300, y = r()*400, w = 60 + r()*140, h = 40 + r()*160;
-        s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r()*40}" fill="${pick()}" stroke="#1D3E70" stroke-width="4" transform="rotate(${(r()-.5)*30} ${x+w/2} ${y+h/2})"/>`; }
+        s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r()*40}" fill="${pick()}" stroke="#111" stroke-width="4" transform="rotate(${(r()-.5)*30} ${x+w/2} ${y+h/2})"/>`; }
     } else {
       for (let i = 0; i < 10; i++) s += `<circle cx="${r()*400}" cy="${r()*500}" r="${30 + r()*120}" fill="${pick()}" opacity="${.65 + r()*.35}"/>`;
-      s += `<path d="M0 ${380 + r()*60} Q 200 ${300 + r()*80} 400 ${380 + r()*60} L400 500 L0 500Z" fill="#1D3E70" opacity=".9"/>`;
+      s += `<path d="M0 ${380 + r()*60} Q 200 ${300 + r()*80} 400 ${380 + r()*60} L400 500 L0 500Z" fill="#111" opacity=".9"/>`;
     }
     return s + `</svg>`;
   }

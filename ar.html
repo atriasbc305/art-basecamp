@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Scan the art · Basel Around the World</title>
-<meta name="theme-color" content="#1D3E70">
+<meta name="theme-color" content="#111111">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
   .ui{position:fixed;z-index:10;left:0;right:0;pointer-events:none}
   .ui *{pointer-events:auto}
   .topui{top:0;padding:calc(env(safe-area-inset-top) + 12px) 14px 12px;display:flex;justify-content:space-between;align-items:center;
-    background:linear-gradient(180deg,rgba(29,62,112,.85),transparent)}
+    background:linear-gradient(180deg,rgba(0,0,0,.7),transparent)}
   .topui img{height:24px}
   .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.95);color:var(--navy);border:0;border-radius:999px;padding:9px 14px;font-weight:800;font-size:14px;text-decoration:none}
   /* scanning frame */
@@ -31,7 +31,7 @@
   .scanframe .line{position:absolute;left:6%;right:6%;height:3px;background:var(--pink);box-shadow:0 0 18px var(--pink);border-radius:3px;animation:sweep 2.2s ease-in-out infinite}
   @keyframes sweep{0%,100%{top:8%}50%{top:90%}}
   .scanframe.hide{opacity:0}
-  .hintui{bottom:0;padding:16px 16px calc(env(safe-area-inset-bottom) + 18px);text-align:center;color:#fff;background:linear-gradient(0deg,rgba(29,62,112,.85),transparent)}
+  .hintui{bottom:0;padding:16px 16px calc(env(safe-area-inset-bottom) + 18px);text-align:center;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent)}
   .hintui b{display:block;font-size:20px;font-weight:800}
   .hintui span{opacity:.85;font-size:14px}
   /* found sheet */
@@ -46,7 +46,7 @@
   .sheet .btn{flex:1;justify-content:center;padding:12px 10px;font-size:14px}
   /* full-screen states */
   .state{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;
-    background:linear-gradient(180deg,#FFC1D3 0%,var(--peach) 45%,#BEEDEA 100%);color:var(--navy)}
+    background:#fff;color:#111}
   .state.on{display:flex}
   .state img.m{width:120px;margin-bottom:10px}
   .state h2{font-size:34px;font-weight:800;margin:6px 0 8px;line-height:1}
